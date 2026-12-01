@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --color-navy: #1f3a5f;
+  --color-navy-light: #2f5a94;
+  --color-pastel: #bde0ff;
+  --color-pastel-dark: #91c9f5;
+  --color-muted: #5b6b82;
+  --color-muted-dark: #3f4d61;
+  --color-royal: #2f6fd1;
+  --color-royal-dark: #1f56a5;
+  --color-line: #d6e0ee;
+
+  --animate-appear: appear 0.25s ease-out;
+  --animate-fade: fade 0.2s ease-out;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #e4eefa;
+    background-image: radial-gradient(#b4cbe6 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+
+  html.dark body {
+    background-color: #0f172a;
+    background-image: radial-gradient(#223250 1.2px, transparent 1.2px);
+  }
+}

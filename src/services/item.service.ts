@@ -13,6 +13,8 @@ interface ItemRow {
     category: string;
     genre: string;
     rating: string;
+    progress: number;
+    total: number | null;
     status: string;
 }
 
@@ -31,6 +33,8 @@ function toItem(row: ItemRow): Item {
         category: row.category as Category,
         genre: row.genre,
         rating: row.rating,
+        progress: row.progress,
+        total: row.total,
         status: fromPrismaStatus(row.status)
     };
 }
@@ -64,6 +68,8 @@ export async function createItem(input: ItemInput): Promise<Item> {
             category: input.category,
             genre: input.genre,
             rating: input.rating,
+            progress: input.progress,
+            total: input.total,
             status: toPrismaStatus(input.status)
         }
     });
@@ -81,6 +87,8 @@ export async function updateItem(id: number, input: ItemInput): Promise<Item | u
             category: input.category,
             genre: input.genre,
             rating: input.rating,
+            progress: input.progress,
+            total: input.total,
             status: toPrismaStatus(input.status)
         }
     });

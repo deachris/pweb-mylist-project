@@ -77,7 +77,7 @@ function resetForm() {
     editingId = null;
     formItem.reset();
     formLabel.textContent = 'Tambah Data';
-    btnSave.textContent = 'Tambah';
+    btnSave.textContent = 'Add';
 }
 
 function startEdit(id) {

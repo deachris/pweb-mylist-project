@@ -7,6 +7,7 @@ export interface Item {
     category: Category;
     genre: string;
     rating: string;
+    progress: number;
     status: Status;
 }
 
@@ -15,6 +16,8 @@ export interface ItemInput {
     category: Category;
     genre: string;
     rating: string;
+    progress: number;
+    total: number | null;
     status: Status;
 }
 
